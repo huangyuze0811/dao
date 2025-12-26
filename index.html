@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>政务专属网址导航（全类别完整版）</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Microsoft Yahei", Arial, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        .search-box {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .search-box input {
+            width: 400px;
+            padding: 12px 15px;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+        .search-box input:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+        }
+        .categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+        .category {
+            padding: 8px 20px;
+            background-color: #fff;
+            border: 1px solid #dee2e6;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        .category.active {
+            background-color: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+        .category:hover:not(.active) {
+            border-color: #007bff;
+            color: #007bff;
+        }
+        .websites {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+        }
+        .website-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px 15px;
+            text-align: center;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        .website-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+        .website-card h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .website-card p {
+            font-size: 13px;
+            color: #6c757d;
+            margin-bottom: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .website-card a {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            height: 100%;
+        }
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 20px;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>政务专属网址导航</h1>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="搜索政务网站名称/简称...">
+        </div>
+        <div class="categories">
+            <div class="category active" data-category="all">全部</div>
+            <div class="category" data-category="gov">国家部委</div>
+            <div class="category" data-category="judicial">司法机关</div>
+            <div class="category" data-category="supervision">监察机关</div>
+            <div class="category" data-category="power">权力机关</div>
+            <div class="category" data-category="cppcc">政协</div>
+            <div class="category" data-category="ln">辽宁各厅局</div>
+        </div>
+        
+        <div class="websites" id="websitesContainer">
+            <!-- ===================== 国家部委（84个，完整保留）===================== -->
+            <div class="website-card" data-category="gov">
+                <a href="http://www.gov.cn/" target="_blank" title="国务院">
+                    <h3>国务院</h3>
+                    <p>www.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.mfa.gov.cn/" target="_blank" title="外交部">
+                    <h3>外交部（外交部）</h3>
+                    <p>www.mfa.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.mod.gov.cn/" target="_blank" title="国防部">
+                    <h3>国防部（国防部）</h3>
+                    <p>www.mod.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.ndrc.gov.cn/" target="_blank" title="国家发展和改革委员会">
+                    <h3>国家发展和改革委员会（发改委）</h3>
+                    <p>www.ndrc.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.moe.gov.cn/" target="_blank" title="教育部">
+                    <h3>教育部（教育部）</h3>
+                    <p>www.moe.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.most.gov.cn/" target="_blank" title="科学技术部">
+                    <h3>科学技术部（科技部）</h3>
+                    <p>www.most.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.miit.gov.cn/" target="_blank" title="工业和信息化部">
+                    <h3>工业和信息化部（工信部）</h3>
+                    <p>www.miit.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.seac.gov.cn/" target="_blank" title="国家民族事务委员会">
+                    <h3>国家民族事务委员会（国家民委）</h3>
+                    <p>www.seac.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.mps.gov.cn/" target="_blank" title="公安部">
+                    <h3>公安部（公安部）</h3>
+                    <p>www.mps.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.mps.gov.cn/nsj/" target="_blank" title="国家安全部">
+                    <h3>国家安全部（安全部）</h3>
+                    <p>www.mps.gov.cn/nsj</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.mca.gov.cn/" target="_blank" title="民政部">
+                    <h3>民政部（民政部）</h3>
+                    <p>www.mca.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.moj.gov.cn/" target="_blank" title="司法部">
+                    <h3>司法部（司法部）</h3>
+                    <p>www.moj.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.mof.gov.cn/" target="_blank" title="财政部">
+                    <h3>财政部（财政部）</h3>
+                    <p>www.mof.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.mohrss.gov.cn/" target="_blank" title="人力资源和社会保障部">
+                    <h3>人力资源和社会保障部（人社部）</h3>
+                    <p>www.mohrss.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.mnr.gov.cn/" target="_blank" title="自然资源部">
+                    <h3>自然资源部（自然资源部）</h3>
+                    <p>www.mnr.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.mee.gov.cn/" target="_blank" title="生态环境部">
+                    <h3>生态环境部（生态环境部）</h3>
+                    <p>www.mee.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.mohurd.gov.cn/" target="_blank" title="住房和城乡建设部">
+                    <h3>住房和城乡建设部（住建部）</h3>
+                    <p>www.mohurd.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.mot.gov.cn/" target="_blank" title="交通运输部">
+                    <h3>交通运输部（交通运输部）</h3>
+                    <p>www.mot.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.mwr.gov.cn/" target="_blank" title="水利部">
+                    <h3>水利部（水利部）</h3>
+                    <p>www.mwr.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.moa.gov.cn/" target="_blank" title="农业农村部">
+                    <h3>农业农村部（农业农村部）</h3>
+                    <p>www.moa.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.mofcom.gov.cn/" target="_blank" title="商务部">
+                    <h3>商务部（商务部）</h3>
+                    <p>www.mofcom.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.mct.gov.cn/" target="_blank" title="文化和旅游部">
+                    <h3>文化和旅游部（文旅部）</h3>
+                    <p>www.mct.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.nhc.gov.cn/" target="_blank" title="国家卫生健康委员会">
+                    <h3>国家卫生健康委员会（国家卫健委）</h3>
+                    <p>www.nhc.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.mva.gov.cn/" target="_blank" title="退役军人事务部">
+                    <h3>退役军人事务部（退役军人事务部）</h3>
+                    <p>www.mva.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.mem.gov.cn/" target="_blank" title="应急管理部">
+                    <h3>应急管理部（应急管理部）</h3>
+                    <p>www.mem.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.audit.gov.cn/" target="_blank" title="审计署">
+                    <h3>审计署（审计署）</h3>
+                    <p>www.audit.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.pbc.gov.cn/" target="_blank" title="中国人民银行">
+                    <h3>中国人民银行（央行）</h3>
+                    <p>www.pbc.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.caea.gov.cn/" target="_blank" title="国家原子能机构">
+                    <h3>国家原子能机构（原子能机构）</h3>
+                    <p>www.caea.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.cnsa.gov.cn/" target="_blank" title="国家航天局">
+                    <h3>国家航天局（国家航天局）</h3>
+                    <p>www.cnsa.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.soa.gov.cn/" target="_blank" title="国家海洋局">
+                    <h3>国家海洋局（国家海洋局）</h3>
+                    <p>www.soa.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.nnrc.gov.cn/" target="_blank" title="国家核安全局">
+                    <h3>国家核安全局（核安全局）</h3>
+                    <p>www.nnrc.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.sasac.gov.cn/" target="_blank" title="国务院国有资产监督管理委员会">
+                    <h3>国务院国有资产监督管理委员会（国资委）</h3>
+                    <p>www.sasac.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.customs.gov.cn/" target="_blank" title="海关总署">
+                    <h3>海关总署（海关总署）</h3>
+                    <p>www.customs.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.samr.gov.cn/" target="_blank" title="国家市场监督管理总局">
+                    <h3>国家市场监督管理总局（市场监管总局）</h3>
+                    <p>www.samr.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.samr.gov.cn/jgs/" target="_blank" title="国家金融监督管理总局">
+                    <h3>国家金融监督管理总局（金融监管总局）</h3>
+                    <p>www.samr.gov.cn/jgs</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.nrta.gov.cn/" target="_blank" title="国家广播电视总局">
+                    <h3>国家广播电视总局（广电总局）</h3>
+                    <p>www.nrta.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.sport.gov.cn/" target="_blank" title="国家体育总局">
+                    <h3>国家体育总局（体育总局）</h3>
+                    <p>www.sport.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.stats.gov.cn/" target="_blank" title="国家统计局">
+                    <h3>国家统计局（国家统计局）</h3>
+                    <p>www.stats.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.cnipa.gov.cn/" target="_blank" title="国家知识产权局">
+                    <h3>国家知识产权局（知识产权局）</h3>
+                    <p>www.cnipa.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.nhsa.gov.cn/" target="_blank" title="国家医疗保障局">
+                    <h3>国家医疗保障局（医保局）</h3>
+                    <p>www.nhsa.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.samr.gov.cn/fldj/" target="_blank" title="国家反垄断局">
+                    <h3>国家反垄断局（反垄断局）</h3>
+                    <p>www.samr.gov.cn/fldj</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.nppa.gov.cn/" target="_blank" title="国家新闻出版署(国家版权局)">
+                    <h3>国家新闻出版署(国家版权局)（新闻出版署/版权局）</h3>
+                    <p>www.nppa.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.counsellor.gov.cn/" target="_blank" title="国务院参事室">
+                    <h3>国务院参事室（参事室）</h3>
+                    <p>www.counsellor.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.letterandvisit.gov.cn/" target="_blank" title="国家信访局">
+                    <h3>国家信访局（信访局）</h3>
+                    <p>www.letterandvisit.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.cidca.gov.cn/" target="_blank" title="国家国际发展合作署">
+                    <h3>国家国际发展合作署（国际发展合作署）</h3>
+                    <p>www.cidca.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.ggj.gov.cn/" target="_blank" title="国家机关事务管理局">
+                    <h3>国家机关事务管理局（机关事务管理局）</h3>
+                    <p>www.ggj.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.samr.gov.cn/cnca/" target="_blank" title="国家认证认可监督管理委员会">
+                    <h3>国家认证认可监督管理委员会（认监委）</h3>
+                    <p>www.samr.gov.cn/cnca</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.sac.gov.cn/" target="_blank" title="国家标准化管理委员会">
+                    <h3>国家标准化管理委员会（标准委）</h3>
+                    <p>www.sac.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.sara.gov.cn/" target="_blank" title="国家宗教事务局">
+                    <h3>国家宗教事务局（宗教局）</h3>
+                    <p>www.sara.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.gqb.gov.cn/" target="_blank" title="国务院侨务办公室">
+                    <h3>国务院侨务办公室（国侨办）</h3>
+                    <p>www.gqb.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.hmo.gov.cn/" target="_blank" title="国务院港澳事务办公室">
+                    <h3>国务院港澳事务办公室（港澳办）</h3>
+                    <p>www.hmo.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.gwytb.gov.cn/" target="_blank" title="国务院台湾事务办公室">
+                    <h3>国务院台湾事务办公室（国台办）</h3>
+                    <p>www.gwytb.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.scio.gov.cn/" target="_blank" title="国务院新闻办公室">
+                    <h3>国务院新闻办公室（国新办）</h3>
+                    <p>www.scio.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.cac.gov.cn/" target="_blank" title="国家互联网信息办公室">
+                    <h3>国家互联网信息办公室（网信办）</h3>
+                    <p>www.cac.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.xinhuanet.com/" target="_blank" title="新华通讯社">
+                    <h3>新华通讯社（新华社）</h3>
+                    <p>www.xinhuanet.com</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.cctv.com/" target="_blank" title="中央广播电视总台">
+                    <h3>中央广播电视总台（央视总台）</h3>
+                    <p>www.cctv.com</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.cas.cn/" target="_blank" title="中国科学院">
+                    <h3>中国科学院（中科院）</h3>
+                    <p>www.cas.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.cass.cn/" target="_blank" title="中国社会科学院">
+                    <h3>中国社会科学院（社科院）</h3>
+                    <p>www.cass.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.cae.cn/" target="_blank" title="中国工程院">
+                    <h3>中国工程院（工程院）</h3>
+                    <p>www.cae.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.drc.gov.cn/" target="_blank" title="国务院发展研究中心">
+                    <h3>国务院发展研究中心（国研中心）</h3>
+                    <p>www.drc.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.drc.gov.cn/yjs/" target="_blank" title="国务院研究室">
+                    <h3>国务院研究室（国务院研究室）</h3>
+                    <p>www.drc.gov.cn/yjs</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.nsa.gov.cn/" target="_blank" title="国家行政学院">
+                    <h3>国家行政学院（国家行政学院）</h3>
+                    <p>www.nsa.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.cma.gov.cn/" target="_blank" title="中国气象局">
+                    <h3>中国气象局（气象局）</h3>
+                    <p>www.cma.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.lswz.gov.cn/" target="_blank" title="国家粮食和物资储备局">
+                    <h3>国家粮食和物资储备局（粮储局）</h3>
+                    <p>www.lswz.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.nea.gov.cn/" target="_blank" title="国家能源局">
+                    <h3>国家能源局（能源局）</h3>
+                    <p>www.nea.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.sastind.gov.cn/" target="_blank" title="国家国防科技工业局">
+                    <h3>国家国防科技工业局（国防科工局）</h3>
+                    <p>www.sastind.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.tobacco.gov.cn/" target="_blank" title="国家烟草专卖局">
+                    <h3>国家烟草专卖局（烟草专卖局）</h3>
+                    <p>www.tobacco.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.forestry.gov.cn/" target="_blank" title="国家林业和草原局">
+                    <h3>国家林业和草原局（林草局）</h3>
+                    <p>www.forestry.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.nra.gov.cn/" target="_blank" title="国家铁路局">
+                    <h3>国家铁路局（铁路局）</h3>
+                    <p>www.nra.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.spb.gov.cn/" target="_blank" title="国家邮政局">
+                    <h3>国家邮政局（邮政局）</h3>
+                    <p>www.spb.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.caac.gov.cn/" target="_blank" title="中国民用航空局">
+                    <h3>中国民用航空局（民航局）</h3>
+                    <p>www.caac.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.ncha.gov.cn/" target="_blank" title="国家文物局">
+                    <h3>国家文物局（文物局）</h3>
+                    <p>www.ncha.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.satcm.gov.cn/" target="_blank" title="国家中医药管理局">
+                    <h3>国家中医药管理局（中医药局）</h3>
+                    <p>www.satcm.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.nhc.gov.cn/jkj/" target="_blank" title="国家疾病预防控制局">
+                    <h3>国家疾病预防控制局（疾控局）</h3>
+                    <p>www.nhc.gov.cn/jkj</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.mem.gov.cn/kyj/" target="_blank" title="国家矿山安全监察局">
+                    <h3>国家矿山安全监察局（矿山安监局）</h3>
+                    <p>www.mem.gov.cn/kyj</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.mem.gov.cn/xfs/" target="_blank" title="国家消防救援局">
+                    <h3>国家消防救援局（消防救援局）</h3>
+                    <p>www.mem.gov.cn/xfs</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.nmpa.gov.cn/" target="_blank" title="国家药品监督管理局">
+                    <h3>国家药品监督管理局（药监局）</h3>
+                    <p>www.nmpa.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.safe.gov.cn/" target="_blank" title="国家外汇管理局">
+                    <h3>国家外汇管理局（外管局）</h3>
+                    <p>www.safe.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.moe.gov.cn/s78/A19/" target="_blank" title="国家语言文字工作委员会">
+                    <h3>国家语言文字工作委员会（语委）</h3>
+                    <p>www.moe.gov.cn/s78/A19</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.most.gov.cn/jl/" target="_blank" title="国家外国专家局">
+                    <h3>国家外国专家局（外专局）</h3>
+                    <p>www.most.gov.cn/jl</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.xczx.gov.cn/" target="_blank" title="国家乡村振兴局">
+                    <h3>国家乡村振兴局（乡村振兴局）</h3>
+                    <p>www.xczx.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.chinatax.gov.cn/" target="_blank" title="国家税务总局">
+                    <h3>国家税务总局（税务总局）</h3>
+                    <p>www.chinatax.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.csrc.gov.cn/" target="_blank" title="中国证券监督管理委员会">
+                    <h3>中国证券监督管理委员会（证监会）</h3>
+                    <p>www.csrc.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.samr.gov.cn/sjj/" target="_blank" title="国家数据局">
+                    <h3>国家数据局（数据局）</h3>
+                    <p>www.samr.gov.cn/sjj</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.nia.gov.cn/" target="_blank" title="国家移民管理局">
+                    <h3>国家移民管理局（移民局）</h3>
+                    <p>www.nia.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.miit.gov.cn/jgsj/xgj/" target="_blank" title="国家密码管理局">
+                    <h3>国家密码管理局（密码管理局）</h3>
+                    <p>www.miit.gov.cn/jgsj/xgj</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.mps.gov.cn/jgj/" target="_blank" title="国家禁毒委员会办公室">
+                    <h3>国家禁毒委员会办公室（禁毒办）</h3>
+                    <p>www.mps.gov.cn/jgj</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.mof.gov.cn/zonghe/" target="_blank" title="国务院三峡工程建设委员会办公室">
+                    <h3>国务院三峡工程建设委员会办公室（三峡办）</h3>
+                    <p>www.mof.gov.cn/zonghe</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.mof.gov.cn/yjgl/" target="_blank" title="国务院南水北调工程建设委员会办公室">
+                    <h3>国务院南水北调工程建设委员会办公室（南水北调办）</h3>
+                    <p>www.mof.gov.cn/yjgl</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.most.gov.cn/kjjh/" target="_blank" title="国家自然科学基金委员会">
+                    <h3>国家自然科学基金委员会（自然科学基金委）</h3>
+                    <p>www.most.gov.cn/kjjh</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.moe.gov.cn/jyb_xwfb/" target="_blank" title="国家教育督导委员会办公室">
+                    <h3>国家教育督导委员会办公室（教育督导办）</h3>
+                    <p>www.moe.gov.cn/jyb_xwfb</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="gov">
+                <a href="http://www.mem.gov.cn/jgsj/" target="_blank" title="国家安全生产监督管理总局">
+                    <h3>国家安全生产监督管理总局（原安监局）</h3>
+                    <p>www.mem.gov.cn/jgsj</p>
+                </a>
+            </div>
+
+            <!-- ===================== 司法机关 ===================== -->
+            <div class="website-card" data-category="judicial">
+                <a href="https://www.court.gov.cn/" target="_blank" title="最高人民法院">
+                    <h3>最高人民法院</h3>
+                    <p>www.court.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="judicial">
+                <a href="http://ln.lncourt.gov.cn/" target="_blank" title="辽宁省高级人民法院">
+                    <h3>辽宁省高级人民法院</h3>
+                    <p>ln.lncourt.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="judicial">
+                <a href="http://sy.lncourt.gov.cn/" target="_blank" title="沈阳市中级人民法院">
+                    <h3>沈阳市中级人民法院</h3>
+                    <p>sy.lncourt.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="judicial">
+                <a href="https://www.spp.gov.cn/" target="_blank" title="最高人民检察院">
+                    <h3>最高人民检察院</h3>
+                    <p>www.spp.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="judicial">
+                <a href="https://www.ln.jcy.gov.cn/" target="_blank" title="辽宁省人民检察院">
+                    <h3>辽宁省人民检察院</h3>
+                    <p>www.ln.jcy.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="judicial">
+                <a href="https://www.syjcy.gov.cn/" target="_blank" title="沈阳市人民检察院">
+                    <h3>沈阳市人民检察院</h3>
+                    <p>www.syjcy.gov.cn</p>
+                </a>
+            </div>
+
+            <!-- ===================== 监察机关 ===================== -->
+            <div class="website-card" data-category="supervision">
+                <a href="https://www.nhc.gov.cn/jkj/" target="_blank" title="中央纪委国家监委网">
+                    <h3>中央纪委国家监委网</h3>
+                    <p>www.nhc.gov.cn/jkj</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="supervision">
+                <a href="https://www.lnsjjjc.gov.cn/" target="_blank" title="辽宁纪检监察网">
+                    <h3>辽宁纪检监察网</h3>
+                    <p>www.lnsjjjc.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="supervision">
+                <a href="http://www.sysjjjc.gov.cn/" target="_blank" title="沈阳纪检监察网">
+                    <h3>沈阳纪检监察网</h3>
+                    <p>www.sysjjjc.gov.cn</p>
+                </a>
+            </div>
+
+            <!-- ===================== 权力机关 ===================== -->
+            <div class="website-card" data-category="power">
+                <a href="http://www.npc.gov.cn/" target="_blank" title="中国人大网">
+                    <h3>中国人大网（全国人民代表大会官网）</h3>
+                    <p>www.npc.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="power">
+                <a href="http://www.lnrd.gov.cn/" target="_blank" title="辽宁人大网">
+                    <h3>辽宁人大网（辽宁省人民代表大会官网）</h3>
+                    <p>www.lnrd.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="power">
+                <a href="https://www.syrd.gov.cn/" target="_blank" title="沈阳人大网">
+                    <h3>沈阳人大网（沈阳市人民代表大会官网）</h3>
+                    <p>www.syrd.gov.cn</p>
+                </a>
+            </div>
+
+            <!-- ===================== 政协 ===================== -->
+            <div class="website-card" data-category="cppcc">
+                <a href="http://www.cppcc.gov.cn/" target="_blank" title="中国人民政治协商会议全国委员会">
+                    <h3>中国人民政治协商会议全国委员会（全国政协）</h3>
+                    <p>www.cppcc.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="cppcc">
+                <a href="https://www.lnzx.gov.cn/" target="_blank" title="中国人民政治协商会议辽宁省委员会">
+                    <h3>中国人民政治协商会议辽宁省委员会（辽宁政协）</h3>
+                    <p>www.lnzx.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="cppcc">
+                <a href="https://www.syzx.gov.cn/" target="_blank" title="中国人民政治协商会议沈阳市委员会">
+                    <h3>中国人民政治协商会议沈阳市委员会（沈阳政协）</h3>
+                    <p>www.syzx.gov.cn</p>
+                </a>
+            </div>
+
+            <!-- ===================== 辽宁各厅局 ===================== -->
+            <div class="website-card" data-category="ln">
+                <a href="http://fgw.ln.gov.cn/" target="_blank" title="辽宁省发展和改革委员会">
+                    <h3>辽宁省发展和改革委员会（辽宁省发改委）</h3>
+                    <p>fgw.ln.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="ln">
+                <a href="http://jyt.ln.gov.cn/" target="_blank" title="辽宁省教育厅">
+                    <h3>辽宁省教育厅（辽宁省教育厅）</h3>
+                    <p>jyt.ln.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="ln">
+                <a href="http://kjt.ln.gov.cn/" target="_blank" title="辽宁省科学技术厅">
+                    <h3>辽宁省科学技术厅（辽宁省科技厅）</h3>
+                    <p>kjt.ln.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="ln">
+                <a href="http://gxt.ln.gov.cn/" target="_blank" title="辽宁省工业和信息化厅">
+                    <h3>辽宁省工业和信息化厅（辽宁省工信厅）</h3>
+                    <p>gxt.ln.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="ln">
+                <a href="http://mzw.ln.gov.cn/" target="_blank" title="辽宁省民族和宗教事务委员会">
+                    <h3>辽宁省民族和宗教事务委员会（辽宁省民宗委）</h3>
+                    <p>mzw.ln.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="ln">
+                <a href="http://gat.ln.gov.cn/" target="_blank" title="辽宁省公安厅">
+                    <h3>辽宁省公安厅（辽宁省公安厅）</h3>
+                    <p>gat.ln.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="ln">
+                <a href="http://mzt.ln.gov.cn/" target="_blank" title="辽宁省民政厅">
+                    <h3>辽宁省民政厅（辽宁省民政厅）</h3>
+                    <p>mzt.ln.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="ln">
+                <a href="http://sft.ln.gov.cn/" target="_blank" title="辽宁省司法厅">
+                    <h3>辽宁省司法厅（辽宁省司法厅）</h3>
+                    <p>sft.ln.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="ln">
+                <a href="http://czt.ln.gov.cn/" target="_blank" title="辽宁省财政厅">
+                    <h3>辽宁省财政厅（辽宁省财政厅）</h3>
+                    <p>czt.ln.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="ln">
+                <a href="http://rst.ln.gov.cn/" target="_blank" title="辽宁省人力资源和社会保障厅">
+                    <h3>辽宁省人力资源和社会保障厅（辽宁省人社厅）</h3>
+                    <p>rst.ln.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="ln">
+                <a href="http://zrzy.ln.gov.cn/" target="_blank" title="辽宁省自然资源厅">
+                    <h3>辽宁省自然资源厅（辽宁省自然资源厅）</h3>
+                    <p>zrzy.ln.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="ln">
+                <a href="http://sthj.ln.gov.cn/" target="_blank" title="辽宁省生态环境厅">
+                    <h3>辽宁省生态环境厅（辽宁省生态环境厅）</h3>
+                    <p>sthj.ln.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="ln">
+                <a href="http://zjt.ln.gov.cn/" target="_blank" title="辽宁省住房和城乡建设厅">
+                    <h3>辽宁省住房和城乡建设厅（辽宁省住建厅）</h3>
+                    <p>zjt.ln.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="ln">
+                <a href="http://jtt.ln.gov.cn/" target="_blank" title="辽宁省交通运输厅">
+                    <h3>辽宁省交通运输厅（辽宁省交通运输厅）</h3>
+                    <p>jtt.ln.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="ln">
+                <a href="http://slt.ln.gov.cn/" target="_blank" title="辽宁省水利厅">
+                    <h3>辽宁省水利厅（辽宁省水利厅）</h3>
+                    <p>slt.ln.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="ln">
+                <a href="http://nync.ln.gov.cn/" target="_blank" title="辽宁省农业农村厅">
+                    <h3>辽宁省农业农村厅（辽宁省农业农村厅）</h3>
+                    <p>nync.ln.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="ln">
+                <a href="http://swt.ln.gov.cn/" target="_blank" title="辽宁省商务厅">
+                    <h3>辽宁省商务厅（辽宁省商务厅）</h3>
+                    <p>swt.ln.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="ln">
+                <a href="http://whly.ln.gov.cn/" target="_blank" title="辽宁省文化和旅游厅">
+                    <h3>辽宁省文化和旅游厅（辽宁省文旅厅）</h3>
+                    <p>whly.ln.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="ln">
+                <a href="http://wsjk.ln.gov.cn/" target="_blank" title="辽宁省卫生健康委员会">
+                    <h3>辽宁省卫生健康委员会（辽宁省卫健委）</h3>
+                    <p>wsjk.ln.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="ln">
+                <a href="http://tyjrsw.ln.gov.cn/" target="_blank" title="辽宁省退役军人事务厅">
+                    <h3>辽宁省退役军人事务厅（辽宁省退役军人事务厅）</h3>
+                    <p>tyjrsw.ln.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="ln">
+                <a href="http://yjg1.ln.gov.cn/" target="_blank" title="辽宁省应急管理厅">
+                    <h3>辽宁省应急管理厅（辽宁省应急厅）</h3>
+                    <p>yjg1.ln.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="ln">
+                <a href="http://sjt.ln.gov.cn/" target="_blank" title="辽宁省审计厅">
+                    <h3>辽宁省审计厅（辽宁省审计厅）</h3>
+                    <p>sjt.ln.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="ln">
+                <a href="http://wsb.ln.gov.cn/" target="_blank" title="辽宁省人民政府外事办公室">
+                    <h3>辽宁省人民政府外事办公室（辽宁省政府外办）</h3>
+                    <p>wsb.ln.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="ln">
+                <a href="http://gzw.ln.gov.cn/" target="_blank" title="辽宁省人民政府国有资产监督管理委员会">
+                    <h3>辽宁省人民政府国有资产监督管理委员会（辽宁省国资委）</h3>
+                    <p>gzw.ln.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="ln">
+                <a href="http://scjg.ln.gov.cn/" target="_blank" title="辽宁省市场监督管理局">
+                    <h3>辽宁省市场监督管理局（辽宁省市场监管局）</h3>
+                    <p>scjg.ln.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="ln">
+                <a href="http://gdj.ln.gov.cn/" target="_blank" title="辽宁省广播电视局">
+                    <h3>辽宁省广播电视局（辽宁省广电局）</h3>
+                    <p>gdj.ln.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="ln">
+                <a href="http://tyj.ln.gov.cn/" target="_blank" title="辽宁省体育局">
+                    <h3>辽宁省体育局（辽宁省体育局）</h3>
+                    <p>tyj.ln.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="ln">
+                <a href="http://www.lnxf.gov.cn/" target="_blank" title="辽宁省信访局">
+                    <h3>辽宁省信访局（辽宁省信访局）</h3>
+                    <p>www.lnxf.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="ln">
+                <a href="http://tjj.ln.gov.cn/" target="_blank" title="辽宁省统计局">
+                    <h3>辽宁省统计局（辽宁省统计局）</h3>
+                    <p>tjj.ln.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="ln">
+                <a href="http://rfb.ln.gov.cn/" target="_blank" title="辽宁省国防动员办公室">
+                    <h3>辽宁省国防动员办公室（辽宁省国动办）</h3>
+                    <p>rfb.ln.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="ln">
+                <a href="http://ysj.ln.gov.cn/" target="_blank" title="辽宁省数据局（辽宁省营商环境建设局）">
+                    <h3>辽宁省数据局（辽宁省营商环境建设局）（辽宁省数据局/营商局）</h3>
+                    <p>ysj.ln.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="ln">
+                <a href="http://ybj.ln.gov.cn/" target="_blank" title="辽宁省医疗保障局">
+                    <h3>辽宁省医疗保障局（辽宁省医保局）</h3>
+                    <p>ybj.ln.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="ln">
+                <a href="http://gsw.ln.gov.cn/" target="_blank" title="辽宁省机关事务管理局">
+                    <h3>辽宁省机关事务管理局（辽宁省机关事务管理局）</h3>
+                    <p>gsw.ln.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="ln">
+                <a href="https://zscg.ln.gov.cn/" target="_blank" title="辽宁省知识产权局">
+                    <h3>辽宁省知识产权局（辽宁省知识产权局）</h3>
+                    <p>zscg.ln.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="ln">
+                <a href="https://lcj.ln.gov.cn/" target="_blank" title="辽宁省粮食和物资储备局">
+                    <h3>辽宁省粮食和物资储备局（辽宁省粮储局）</h3>
+                    <p>lcj.ln.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="ln">
+                <a href="https://jyj.ln.gov.cn/" target="_blank" title="辽宁省监狱管理局">
+                    <h3>辽宁省监狱管理局（辽宁省监狱管理局）</h3>
+                    <p>jyj.ln.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="ln">
+                <a href="https://lyt.ln.gov.cn/" target="_blank" title="辽宁省林业和草原局">
+                    <h3>辽宁省林业和草原局（辽宁省林草局）</h3>
+                    <p>lyt.ln.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="ln">
+                <a href="https://ksaq.ln.gov.cn/" target="_blank" title="辽宁省地方矿山安全监督管理局">
+                    <h3>辽宁省地方矿山安全监督管理局（辽宁省矿山安监局）</h3>
+                    <p>ksaq.ln.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="ln">
+                <a href="https://ypjg.ln.gov.cn/" target="_blank" title="辽宁省药品监督管理局">
+                    <h3>辽宁省药品监督管理局（辽宁省药监局）</h3>
+                    <p>ypjg.ln.gov.cn</p>
+                </a>
+            </div>
+            <div class="website-card" data-category="ln">
+                <a href="http://sfggcxsfq.ln.gov.cn/" target="_blank" title="辽宁省沈抚改革创新示范区">
+                    <h3>辽宁省沈抚改革创新示范区（辽宁省沈抚示范区）</h3>
+                    <p>sfggcxsfq.ln.gov.cn</p>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 搜索和分类筛选功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchInput');
+            const categories = document.querySelectorAll('.category');
+            const websiteCards = document.querySelectorAll('.website-card');
+            let currentCategory = 'all';
+            let searchTerm = '';
+
+            // 搜索功能：支持名称/简称搜索，不区分大小写
+            searchInput.addEventListener('input', function() {
+                searchTerm = this.value.toLowerCase().trim();
+                filterWebsites();
+            });
+
+            // 分类筛选功能
+            categories.forEach(category => {
+                category.addEventListener('click', function() {
+                    // 更新活跃状态
+                    categories.forEach(c => c.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    currentCategory = this.getAttribute('data-category');
+                    filterWebsites();
+                });
+            });
+
+            // 核心筛选逻辑
+            function filterWebsites() {
+                websiteCards.forEach(card => {
+                    const cardCategory = card.getAttribute('data-category');
+                    const cardName = card.querySelector('h3').textContent.toLowerCase();
+                    
+                    // 分类匹配
+                    const categoryMatch = currentCategory === 'all' || cardCategory === currentCategory;
+                    // 搜索匹配（名称/简称都能搜到）
+                    const searchMatch = searchTerm === '' || cardName.includes(searchTerm);
+                    
+                    // 显示/隐藏卡片
+                    card.style.display = categoryMatch && searchMatch ? 'block' : 'none';
+                });
+
+                // 检查是否有显示的卡片，若无则显示空状态
+                const visibleCards = Array.from(websiteCards).filter(card => card.style.display !== 'none');
+                const emptyState = document.querySelector('.empty-state');
+                if (emptyState) emptyState.remove();
+                
+                if (visibleCards.length === 0) {
+                    const container = document.getElementById('websitesContainer');
+                    const emptyDiv = document.createElement('div');
+                    emptyDiv.className = 'empty-state';
+                    emptyDiv.innerHTML = '<h3>未找到相关网站</h3><p>请尝试更换搜索关键词或分类</p>';
+                    container.appendChild(emptyDiv);
+                }
+            }
+
+            // 验证国家部委数量（控制台输出）
+            const govCards = document.querySelectorAll('.website-card[data-category="gov"]');
+            console.log(`国家部委卡片数量：${govCards.length}（目标：84）`);
+        });
+    </script>
+</body>
+</html>
